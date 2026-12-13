@@ -95,7 +95,7 @@
     },
     {
       "source": "/vitor-jovino",
-      "destination": "/atletas/vitor-jovino",
+      "destination": "/jogadores",
       "permanent": true
     }
   ]

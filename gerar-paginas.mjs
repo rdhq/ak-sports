@@ -7,7 +7,7 @@ const WHATS = 'https://wa.me/5512981878865';
 // carta = arte dourada 410x730 · foto = foto enviada pelo Diego (ago/2026)
 const ATLETAS = [
   { slug:'paulinho',        nome:'Paulinho',        posicao:'Meia-atacante',    altura:'1,82 m', ano:'2008', clube:'Red Bull Bragantino',   exClube:'América-MG',       escudo:'bragantino.svg', carta:'arte-paulinho.jpeg' },
-  { slug:'vitor-jovino',    nome:'Vitor Jovino',    posicao:'Atacante',         altura:'1,83 m', ano:'2008', clube:'Boston City FC',        exClube:'Grêmio Prudente',  carta:'arte-vitor-jovino.jpeg' },
+  { slug:'alvaro-viera',    nome:'Álvaro Viera',    posicao:'Atacante',         altura:'1,85 m', clube:'Floresta-CE',          carta:'arte-alvaro-viera.webp' },
   { slug:'janderson-jr',    nome:'Janderson Jr',    posicao:'Atacante',         altura:'1,55 m', ano:'2013', categoria:'Base',              carta:'5.jpg' },
   { slug:'joao-pedro',      nome:'João Pedro',      posicao:'Atacante',         altura:'1,83 m', ano:'2008', clube:'Barra FC',              exClube:'Corinthians',      carta:'arte-joao-pedro.jpeg' },
   { slug:'miguel-campos',   nome:'Miguel Campos',   posicao:'Zagueiro',         altura:'1,88 m', ano:'1996', carta:'8.jpg',
@@ -22,11 +22,11 @@ const ATLETAS = [
   { slug:'justin-cano',     nome:'Justin Cano',     posicao:'Zagueiro',         altura:'1,86 m', ano:'2002', clube:'Mineros de Zacatecas',  exClube:'Diriangén FC', escudoEx:'diriangen.png', pais:'México', carta:'arte-justin-cano.jpeg', videos:['_bC2Iscj_MY','PnlmuaBk0OU'],
     perfil:'https://www.transfermarkt.com.br/justing-cano/profil/spieler/763927', perfilNome:'Transfermarkt', perfilLogo:'transfermarkt.png' },
   { slug:'alison-rodrigo',  nome:'Alison Rodrigo',  posicao:'Lateral-direito',  altura:'1,87 m', ano:'1993', carta:'15.jpg', videos:['jKSMO7I1DpA','Su9Lz9WBUDA'] },
-  { slug:'lucca-schmidt',   nome:'Lucca Schmidt',   posicao:'Lateral-esquerdo', clube:'Caldense',            carta:'arte-lucca-schmidt.jpeg' },
+  { slug:'lucca-schmidt',   nome:'Lucca Schmidt',   posicao:'Lateral-esquerdo', clube:'Nacional de Patos',   carta:'arte-lucca-schmidt.jpeg' },
   { slug:'joao-victor',     nome:'João Victor',     posicao:'Goleiro',          clube:'Caldense',            carta:'arte-joao-victor.jpeg' },
   { slug:'jackson',         nome:'Jackson',         posicao:'Atacante',         clube:'Goianésia',           carta:'arte-jackson.jpeg' },
-  { slug:'lucas-moraes',    nome:'Lucas Moraes',    posicao:'Lateral-esquerdo', clube:'Mirassol',            categoria:'Sub-17', carta:'arte-lucas-moraes.jpeg' },
-  { slug:'heytor',          nome:'Heytor',          posicao:'Meio-campo',       clube:'Atlético Goianiense', categoria:'Sub-12', carta:'arte-heytor.jpeg' },
+  { slug:'lucas-moraes',    nome:'Lucas Moraes',    posicao:'Lateral-esquerdo', clube:'Mirassol',            carta:'arte-lucas-moraes.jpeg' },
+  { slug:'heytor',          nome:'Heytor',          posicao:'Meio-campo',       clube:'Atlético Goianiense', categoria:'Base', carta:'arte-heytor.jpeg' },
 ];
 
 const esc = s => String(s).replace(/&/g,'&amp;').replace(/</g,'&lt;');
@@ -122,7 +122,7 @@ const cardAtleta = (a, pfx, atraso) => `
 const prof = ATLETAS.filter(a => !a.categoria || a.categoria === 'Base');
 const base = ATLETAS.filter(a => a.categoria && a.categoria.startsWith('Sub'));
 
-const jogadores = `${cabeca('', 'Jogadores · AK Sports', 'Elenco completo de atletas representados pela AK Sports Management: profissionais e categorias de base.', '/jogadores', 'capa-elenco.webp')}
+const jogadores = `${cabeca('', 'Jogadores · AK Sports', 'Elenco completo de atletas representados pela AK Sports Management: profissionais e categorias de base.', '/jogadores', 'capa-elenco.jpg')}
 <style>
 main{width:min(1200px,92vw);margin-inline:auto;padding:7.5rem 0 4rem}
 .topo h1{font-family:var(--sc-font-display);font-size:clamp(2rem,5vw,3.1rem);color:var(--ak-branco);margin:.4rem 0 .5rem}
@@ -144,11 +144,11 @@ ${nav('')}
   <h2 class="grupo ak-revela">Profissionais e base em clube <span class="ak-badge ak-badge--vazado">${prof.length}</span></h2>
   <div class="grade">
 ${prof.map((a,i) => cardAtleta(a, '', i % 4)).join('\n')}
-  </div>
+  </div>${base.length ? `
   <h2 class="grupo ak-revela">Categorias de base <span class="ak-badge ak-badge--vazado">${base.length}</span></h2>
   <div class="grade">
 ${base.map((a,i) => cardAtleta(a, '', i % 4)).join('\n')}
-  </div>
+  </div>` : ''}
 </main>
 ${rodape('')}
 ${rodapeJs}
@@ -172,7 +172,7 @@ for (const a of ATLETAS) {
   const heroSrc = a.carta ? `${pfx}assets/img/${a.carta}` : a.foto ? `${pfx}assets/img/${a.foto}` : null;
   const fotoExtra = a.carta && a.foto ? `${pfx}assets/img/${a.foto}` : null;
 
-  const pagina = `${cabeca(pfx, `${a.nome} · AK Sports`, `${a.nome}, ${a.posicao.toLowerCase()}${a.clube?` do ${a.clube}`:''}. Atleta representado pela AK Sports Management.`, `/atletas/${a.slug}`, a.carta || a.foto || 'capa-elenco.webp')}
+  const pagina = `${cabeca(pfx, `${a.nome} · AK Sports`, `${a.nome}, ${a.posicao.toLowerCase()}${a.clube?` do ${a.clube}`:''}. Atleta representado pela AK Sports Management.`, `/atletas/${a.slug}`, a.carta || a.foto || 'capa-elenco.jpg')}
 <style>
 main{width:min(1080px,92vw);margin-inline:auto;padding:7.5rem 0 4rem}
 .volta{display:inline-flex;align-items:center;gap:.5rem;color:var(--ak-texto-suave);text-decoration:none;font-size:.85rem;font-weight:600;margin-bottom:1.6rem;transition:color var(--ak-dur-1)}
